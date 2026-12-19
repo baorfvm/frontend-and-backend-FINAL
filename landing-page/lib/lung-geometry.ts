@@ -93,5 +93,3 @@ export function alongAirway(path: Airway, t: number): Point3D {
     z: path.reduce((sum, p, i) => sum + p.z * weights[i], 0),
   };
 }
-
-

@@ -1,5 +1,7 @@
 export type Language = "en" | "vi";
 
+export const SECTIONS = ["why", "approach", "progress", "faq", "team"] as const;
+
 export const SITE_CONTENT = {
   en: {
     navigation: ["Why we started", "Our approach", "Progress", "FAQ", "Our team"],

@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { PULSEMIND_PATHS, PULSEMIND_TIP, PULSEMIND_VIEWBOX } from "@/lib/pulsemind-logo";
+import { ProjectStory } from "@/components/ui/project-story";
 import HelixChronoMatrix from "@/components/ui/helix-chrono-matrix";
 import { SITE_CONTENT, type Language } from "@/lib/site-content";
 
@@ -122,7 +123,7 @@ const Skiper19 = ({ language = "en" }: { language?: Language }) => {
   const hintOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
 
   return (
-    <section ref={ref} id="top" className="relative min-h-[300vh] bg-white text-[#1F3A4B]">
+    <section ref={ref} id="top" className="relative min-h-[300vh] overflow-clip bg-white text-[#1F3A4B]">
       <div className="absolute inset-x-0 top-0 h-[calc(100svh-var(--site-header-height))]">
         <HelixChronoMatrix presentation="background" />
       </div>
@@ -140,7 +141,7 @@ const Skiper19 = ({ language = "en" }: { language?: Language }) => {
 
         <motion.div
           style={{ opacity: hintOpacity }}
-          className="absolute bottom-10 flex flex-col items-center gap-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[#77716e] sm:bottom-12"
+          className="absolute bottom-[5.5rem] flex flex-col items-center gap-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[#77716e] sm:bottom-12"
         >
           <span>{content.scroll}</span>
           <svg width="16" height="24" viewBox="0 0 16 24" fill="none" aria-hidden="true">
@@ -149,6 +150,7 @@ const Skiper19 = ({ language = "en" }: { language?: Language }) => {
         </motion.div>
 
       </div>
+      <ProjectStory language={language} />
     </section>
   );
 };

@@ -1,7 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PULSEMIND_PATHS } from "@/lib/pulsemind-logo";
-import { SITE_CONTENT, type Language } from "@/lib/site-content";
+import { SECTIONS, SITE_CONTENT, type Language } from "@/lib/site-content";
 
 export function SiteHeader({ language, onLanguageChange }: { language: Language; onLanguageChange: (language: Language) => void }) {
   const [open, setOpen] = useState(false);
@@ -62,7 +62,7 @@ export function SiteHeader({ language, onLanguageChange }: { language: Language;
 
   const links = (mobile: boolean) => content.navigation.map((label, index) => (
     <a
-      key={index} href="#" onClick={(event) => { event.preventDefault(); setOpen(false); }}
+      key={index} href={"#" + SECTIONS[index]} onClick={() => setOpen(false)}
       className={mobile
         ? "block border-b border-black/8 py-4 text-base font-bold text-[#3D3836] transition-colors hover:text-[#F41626] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F41626]"
         : "whitespace-nowrap py-3 text-[16px] leading-6 font-bold text-[#3D3836] transition-colors hover:text-[#F41626] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F41626]"}
@@ -74,8 +74,8 @@ export function SiteHeader({ language, onLanguageChange }: { language: Language;
       <a href="#main-content" className="absolute left-6 top-2 -translate-y-24 rounded bg-[#F41626] px-4 py-3 text-sm font-bold text-white focus:translate-y-0">
         {language === "en" ? "Skip to content" : "Đến nội dung"}
       </a>
-      <div className="site-header-inner mx-auto grid h-full grid-cols-[1fr_auto] items-center gap-3 px-4 min-[375px]:px-6 sm:px-10">
-        <a href="#top" aria-label={language === "en" ? "PulseMind home" : "Trang chủ PulseMind"} onClick={() => setOpen(false)} className="site-header-logo w-[120px] shrink-0 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F41626] min-[375px]:w-[154px] sm:w-[180px] xl:w-[188px]">
+      <div className="site-header-inner mx-auto grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 min-[375px]:px-6 sm:px-10">
+        <a href="#top" aria-label={language === "en" ? "PulseMind home" : "Trang chủ PulseMind"} onClick={() => setOpen(false)} className="site-header-logo max-w-full w-[120px] shrink-0 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F41626] min-[375px]:w-[154px] sm:w-[180px] xl:w-[188px]">
           <svg viewBox="14 154 972 183" className="block h-auto w-full" aria-hidden="true">
             {PULSEMIND_PATHS.map((path, index) => <path key={index} {...path} fill={[12, 14, 16].includes(index) ? "#F41626" : "#E5E1DC"} />)}
           </svg>
@@ -95,7 +95,7 @@ export function SiteHeader({ language, onLanguageChange }: { language: Language;
           </button>
         </div>
       </div>
-      <nav id="mobile-navigation" hidden={!open} aria-label={language === "en" ? "Mobile navigation" : "Điều hướng di động"} className="absolute inset-x-0 top-full border-t border-black/5 bg-white px-6 pb-6 shadow-lg sm:px-10 xl:hidden">{links(true)}</nav>
+      <nav id="mobile-navigation" hidden={!open} aria-label={language === "en" ? "Mobile navigation" : "Điều hướng di động"} className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--site-header-height))] overflow-auto border-t border-black/5 bg-white px-6 pb-6 shadow-lg sm:px-10 xl:hidden">{links(true)}</nav>
     </header>
   );
 }
